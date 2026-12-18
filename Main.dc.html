@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edeyat website</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&amp;display=swap">
+<style>
+@font-face{font-family:'DM Sans';font-weight:100 1000;src:url(./assets/97a4d2e803d5fc019ca7433c9a0cfb36.ttf) format('truetype')}
+body{margin:0}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+.root{--disp:'Outfit','DM Sans',sans-serif;--mute:#9AABB8;--line:rgba(255,255,255,.13);--mint:#28EFB7;background:#050d15;font-family:'DM Sans',sans-serif;color:#fff;position:relative;overflow-x:clip}
+.lab{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;line-height:1.3}
+.disp{font-family:var(--disp);font-weight:300;text-transform:uppercase;letter-spacing:.05em;margin:0;line-height:1.06}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* header */
+.hdr{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .4s,backdrop-filter .4s}
+.hdr.on{background:rgba(5,13,21,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hdr-in{display:flex;justify-content:space-between;align-items:flex-start;padding:22px clamp(20px,4vw,48px)}
+.brand img{height:26px;width:auto;display:block}
+.brand .lab{margin-top:12px;color:rgba(255,255,255,.8);font-size:10px}
+.nav{display:flex;gap:clamp(18px,2.6vw,38px);padding-top:6px;color:#8d9ca8}
+.nav a{transition:color .25s}
+.nav a:hover{color:#fff}
+
+/* hero: dark silk, light headline, a full 3D business card */
+.hero{position:relative;height:calc(min(100vh,1100px) * 2.7)}
+.stage{position:sticky;top:0;height:min(100vh,1100px);min-height:660px;overflow:hidden;--W:min(540px,62vw);--H:calc(var(--W) / 1.75);background:
+ linear-gradient(180deg,#0b1a26 0%,#07121c 60%,#050d15 100%)}
+.h-top{position:absolute;left:0;right:0;top:0;padding:clamp(96px,15vh,150px) 24px 0;text-align:center}
+.h1{font-size:clamp(32px,4.1vw,58px);letter-spacing:.06em}
+.h1 em{font-style:normal;color:var(--mint)}
+.cats{margin:18px auto 0;max-width:760px;color:var(--mute);font-size:11px;letter-spacing:.26em;text-transform:uppercase;line-height:2}
+.cats span{white-space:nowrap}
+.cats span+span::before{content:"·";margin:0 .9em;color:#3d5565}
+.bc-wrap{position:absolute;left:0;right:0;bottom:7vh;height:calc(var(--H) + 120px);display:flex;align-items:center;justify-content:center;perspective:1700px}
+.bc-fl{transform-style:preserve-3d;animation:fl 9s ease-in-out infinite}
+.bc{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transform:rotateX(var(--rx,56deg)) rotateZ(var(--rz,-12deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
+.bc-sh{position:absolute;left:50%;bottom:calc(3vh);width:calc(var(--W) * .95);height:46px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(10px);opacity:calc(.9 - var(--pp,0) * .5)}
+.bf{position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bf.front,.bf.back{inset:0;border-radius:7px;container-type:inline-size}
+.bf.front{transform:translateZ(2.5px);background:linear-gradient(135deg,#102B42 0%,#0B2239 45%,#061625 100%);border:1px solid rgba(255,255,255,.14)}
+.bf.back{transform:rotateY(180deg) translateZ(2.5px);background:linear-gradient(135deg,#2FF5BD 0%,#28EFB7 45%,#1DB88F 100%);color:#062431}
+.bf.right{width:5px;height:100%;left:calc(50% - 2.5px);top:0;transform:rotateY(90deg) translateZ(calc(var(--W) / 2));background:linear-gradient(180deg,#28EFB7,#18A099)}
+.bf.left{width:5px;height:100%;left:calc(50% - 2.5px);top:0;transform:rotateY(-90deg) translateZ(calc(var(--W) / 2));background:linear-gradient(180deg,#28EFB7,#18A099)}
+.bf.top{height:5px;width:100%;top:calc(50% - 2.5px);left:0;transform:rotateX(90deg) translateZ(calc(var(--H) / 2));background:#22D9A6}
+.bf.bot{height:5px;width:100%;top:calc(50% - 2.5px);left:0;transform:rotateX(-90deg) translateZ(calc(var(--H) / 2));background:#18A099}
+.bf-pat{position:absolute;inset:0;background:url(./assets/2677ee75a1de72e469e97246c8128d80.svg) 0 0/14cqw auto;opacity:.15;-webkit-mask-image:linear-gradient(115deg,transparent 40%,#000 100%);mask-image:linear-gradient(115deg,transparent 40%,#000 100%)}
+.bf-band{position:absolute;left:0;right:0;bottom:0;height:19cqw;background:url(./assets/9e4a36fab4575ee8488cc358254115a7.svg) left center/76cqw auto repeat-x;opacity:.55}
+.bf-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.1) 49%,transparent 62%)}
+.bf-logo{position:absolute;left:8cqw;top:8cqw;height:7.4cqw;width:auto}
+.bf-tag{position:absolute;left:8cqw;bottom:25cqw;font-size:2.1cqw;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500}
+.bf-mark{position:absolute;right:8cqw;top:7cqw;width:8cqw;height:8cqw}
+.bf-pat.dk{filter:brightness(.25);opacity:.2;-webkit-mask-image:linear-gradient(115deg,#000 0%,transparent 60%);mask-image:linear-gradient(115deg,#000 0%,transparent 60%)}
+.bk-name{position:absolute;left:8cqw;top:30cqw;font-family:var(--disp);font-size:6.2cqw;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.bk-role{position:absolute;left:8cqw;top:39cqw;font-size:2.3cqw;letter-spacing:.34em;text-transform:uppercase;opacity:.75;font-weight:500}
+.bk-lines{position:absolute;left:8cqw;bottom:8cqw;font-size:2.7cqw;line-height:1.7;font-weight:500;letter-spacing:.04em}
+.bk-mark{position:absolute;right:8cqw;bottom:7cqw;width:11cqw;height:11cqw}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hint{position:absolute;left:0;right:0;bottom:2.4vh;text-align:center;color:#6f8493;font-size:10px}
+/* sections */
+.pbar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.nav{align-items:center}
+.nav a.cur{color:#fff;box-shadow:0 1px 0 var(--mint)}
+.hcta{margin-left:6px;display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:4px;background:var(--mint);color:#06202b!important;box-shadow:none!important}
+.hcta:hover{filter:brightness(1.08)}
+.sec{position:relative;padding:clamp(84px,10vw,140px) 0 0}
+.lab.mt{color:var(--mint)}
+.h2{font-size:clamp(26px,3.1vw,44px)}
+
+
+.s-p{margin:22px 0 0;max-width:500px;color:var(--mute);font-size:clamp(14.5px,1.2vw,17px);line-height:1.55}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.mbtn{display:none;width:44px;height:44px;margin-left:4px;background:transparent;border:1px solid var(--line);border-radius:4px;color:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.mbtn i{display:block;width:18px;height:1.5px;background:#fff;transition:transform .3s,opacity .3s}
+.hdr.open .mbtn i:first-child{transform:translateY(3.75px) rotate(45deg)}
+.hdr.open .mbtn i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:899px){
+  .mbtn{display:inline-flex}
+  .hdr.open{background:#050d15}
+  .hdr.open .mnav{display:flex;flex-direction:column;padding:8px clamp(20px,4vw,48px) 26px;border-top:1px solid var(--line)}
+  .mnav a{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--disp);font-weight:300;font-size:24px;letter-spacing:.05em;text-transform:uppercase}
+}
+
+/* story: single threads weave into one cord */
+.story{position:relative;height:calc(min(100vh,1100px) * 2.5)}
+.s-stage{position:sticky;top:0;height:min(100vh,1100px);min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+.s-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:center}
+.s-words{font-size:clamp(28px,3.7vw,54px);line-height:1.12;letter-spacing:.04em}
+.w{transition:opacity .15s linear}
+.w.it{color:var(--mint)}
+.s-thr{position:relative;height:min(58vh,520px)}
+.s-thr svg{position:absolute;inset:0;width:100%;height:100%}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(26px,5vh,54px)}
+.val{border-top:1px solid var(--line);padding-top:14px}
+.val .lab{color:var(--mint);margin:0 0 8px;font-size:10.5px}
+.val p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+
+/* threads: pinned scene, one vertical at a time */
+.thr{position:relative}
+.t-stage{position:sticky;top:0;height:min(100vh,1100px);min-height:640px;display:flex;align-items:center;overflow:hidden;padding-top:50px}
+.t-grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.t-head{margin-bottom:clamp(16px,3vh,30px)}
+.t-head .lab{color:var(--mint);margin-bottom:16px}
+.t-list{list-style:none;margin:0;padding:0}
+.vi{display:flex;align-items:baseline;gap:18px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:clamp(8px,1.4vh,14px) 0;color:rgba(255,255,255,.46);cursor:pointer;font-family:var(--disp);font-weight:300;font-size:clamp(20px,2.4vw,34px);letter-spacing:.05em;text-transform:uppercase;transition:color .4s,padding .4s}
+.t-list li:last-child .vi{border-bottom:1px solid var(--line)}
+.vi .lab{flex:0 0 34px;font-family:'DM Sans',sans-serif;font-size:10.5px}
+.vi:hover{color:rgba(255,255,255,.8)}
+.vi.is-on{color:#fff;padding-left:12px}
+.vi.is-on .lab{color:var(--mint)}
+.t-right{position:relative;height:clamp(380px,calc(min(100vh,1100px) - 210px),580px)}
+.vp{position:absolute;inset:0;border:1px solid var(--line);border-radius:6px;background:#08141e;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.vp::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(380px circle at var(--mx,70%) var(--my,20%),rgba(255,255,255,.07),transparent 62%)}
+.vp.is-on{opacity:1;transform:none;pointer-events:auto}
+.vp-pat{flex:1 1 0;min-height:110px;background-color:#07403E;background-image:url(./assets/2677ee75a1de72e469e97246c8128d80.svg);opacity:.42;border-bottom:1px solid var(--line)}
+.vp-body{padding:24px 28px 26px}
+.vp-body .lab{color:var(--mint)}
+.vp-body h3{display:none;margin:8px 0 0;font-family:var(--disp);font-weight:300;font-size:28px;text-transform:uppercase;letter-spacing:.05em}
+.vp-body ul{list-style:none;margin:14px 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.vp-body li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.35;color:rgba(255,255,255,.9)}
+.vp-body li i{flex:0 0 8px;height:8px;margin-top:6px;background:var(--mint)}
+.more{display:inline-flex;gap:10px;align-items:center;color:var(--mint);font-size:10.5px}
+.more::after{content:"→";letter-spacing:0;transition:transform .3s}
+.more:hover::after{transform:translateX(5px)}
+.t-meta{display:flex;justify-content:space-between;margin-top:clamp(12px,2vh,22px);color:#6f8493;font-size:10px}
+
+/* circle + protection */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.split .lab{color:var(--mint);margin-bottom:18px}
+.split .lead{margin:16px 0 24px;color:var(--mute);font-size:clamp(15px,1.25vw,18px);line-height:1.5;max-width:460px}
+.mk{clip-path:inset(var(--c,0%) round 12px)}
+.orbit{position:relative;width:min(440px,100%);aspect-ratio:1/1;margin:0 auto;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.orbit svg.tk{position:absolute;inset:5%;width:90%;height:90%}
+.rm{position:absolute;inset:0}
+.mem{position:absolute;width:15%;aspect-ratio:1/1;margin:-7.5% 0 0 -7.5%}
+.mem-in{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;border:1px solid rgba(255,255,255,.25)}
+.alert{width:min(440px,100%);margin:0 auto;padding:26px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+.alert .row1{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.alert .row1 img{width:26px;height:26px}
+.alert .big{font-family:var(--disp);font-weight:300;font-size:clamp(20px,2vw,26px);line-height:1.2;margin:16px 0 22px;text-transform:uppercase;letter-spacing:.04em}
+.alert .btns{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;transition:transform .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-m{background:var(--mint);color:#06202b}
+.btn-o{border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn-o:hover{border-color:var(--mint)}
+
+/* who we serve */
+.rows{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,44px)}
+.row{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);transition:padding .4s}
+.row:hover{padding-left:14px}
+.row .nm{font-family:var(--disp);font-weight:300;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(22px,3vw,42px);line-height:1.05;transition:color .3s}
+.row:hover .nm{color:var(--mint)}
+.row .lab{color:#6f8493;font-size:10.5px}
+.row p{margin:0;font-size:15px;color:var(--mute);line-height:1.45}
+.row .ar{justify-self:end;color:var(--mint);font-size:20px;transition:transform .3s}
+.row:hover .ar{transform:translateX(6px)}
+
+/* close + footer */
+.close{text-align:center;padding:clamp(100px,12vw,160px) 0 clamp(70px,8vw,100px);border-top:1px solid var(--line)}
+.close .lab{color:var(--mint);margin-bottom:20px}
+.close .disp{font-size:clamp(30px,4.6vw,66px)}
+.close p{margin:20px auto 28px;max-width:440px;font-size:16px;line-height:1.5;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:36px 0 40px;color:var(--mute);font-size:14px;line-height:1.6}
+.foot-in{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.foot img{height:30px;width:auto;display:block;margin-bottom:14px}
+.foot .lab{color:#fff;margin-bottom:12px;font-size:10px}
+.foot a{display:block}
+.foot a:hover{color:#fff}
+.fine{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+
+@media (max-width:899px){
+  .story{height:auto}
+  .s-stage{position:relative;height:auto;min-height:0;padding:90px 0 20px}
+  .s-grid,.split{grid-template-columns:1fr}
+  .s-thr{height:260px}
+  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thr{height:auto!important}
+  .t-stage{position:relative;height:auto;min-height:0;padding:80px 0 0}
+  .t-grid{grid-template-columns:1fr}
+  .t-list,.t-meta{display:none}
+  .t-right{height:auto;display:flex;flex-direction:column;gap:16px}
+  .vp{position:relative;opacity:1;transform:none;pointer-events:auto}
+  .vp-pat{flex:none;height:120px}
+  .vp-body h3{display:block}
+  .row{grid-template-columns:40px minmax(0,1fr) 30px}
+  .row p{grid-column:2}
+  .nav a:not(.hcta){display:none}
+}
+@media (max-width:659px){
+  .vals{grid-template-columns:1fr}
+  .stage{--W:min(420px,80vw)}
+  .cats{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){.bc-fl,.tick-in{animation:none}.btn,.vp,.vi,.row{transition:none}}
+</style>
+</helmet>
+<div id="edeyat-root" class="root">
+
+<div id="pbar" class="pbar"></div>
+<header id="hdr" class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top" aria-label="Edeyat home"><img src="./assets/4d9e0f95cca6f92e59ce1286e3ef0142.svg" alt="Edeyat"><div class="lab">Financial Fabric</div></a>
+    <nav class="nav lab" aria-label="Primary"><a data-t="story" href="#story">Story</a><a data-t="threads" href="#threads">Threads</a><a data-t="circle" href="#circle">Circle</a><a data-t="serve" href="#serve">Who we serve</a><a class="hcta" href="#contact">Get started</a><button id="mbtn" class="mbtn" aria-label="Menu" aria-expanded="false" onClick="{{toggleMenu}}"><i></i><i></i></button></nav>
+  </div>
+
+<div class="mnav"><a href="#story" onClick="{{toggleMenu}}">Story</a><a href="#threads" onClick="{{toggleMenu}}">Threads</a><a href="#circle" onClick="{{toggleMenu}}">Circle</a><a href="#serve" onClick="{{toggleMenu}}">Who it is for</a></div>
+</header>
+
+<section id="top" class="hero">
+  <div id="stage" class="stage">
+    <div class="h-top">
+      <h1 class="disp h1">Woven like <em>cloth.</em></h1>
+      <div class="cats"><span>Banking &amp; Wallets</span><span>Payments &amp; Business</span><span>Invest</span><span>Circle</span><span>Campaigns</span><span>Cards</span></div>
+    </div>
+    <div class="bc-wrap">
+      <div class="bc-sh"></div>
+      <div class="bc-fl">
+        <div id="bc" class="bc" role="img" aria-label="Edeyat business card, front and back">
+          <div class="bf right"></div><div class="bf left"></div><div class="bf top"></div><div class="bf bot"></div>
+          <div class="bf front">
+            <div class="bf-pat"></div><div class="bf-band"></div><div class="bf-sheen"></div>
+            <img class="bf-logo" src="./assets/4d9e0f95cca6f92e59ce1286e3ef0142.svg" alt="Edeyat">
+            <div class="bf-tag">Financial Fabric</div>
+          </div>
+          <div class="bf back">
+            <div class="bf-pat dk"></div><div class="bf-sheen"></div>
+            <div class="bk-name">Full Name</div>
+            <div class="bk-role">Title</div>
+            <div class="bk-lines">edeyat.com</div>
+            <img class="bk-mark" src="./assets/1ba04bd959675305a25117d6f6beec42.svg" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hint lab">Scroll to turn the card</div>
+  </div>
+</section>
+
+
+<section id="story" class="story">
+  <div id="storyStage" class="s-stage">
+    <div class="wrap">
+      <div class="s-grid">
+        <div>
+          <div class="lab mt" style="margin-bottom:22px">Our story</div>
+          <h2 id="storyWords" class="disp s-words"><sc-for list="{{words}}" as="w" hint-placeholder-count="8"><span class="w {{w.cls}}">{{w.t}}</span></sc-for></h2>
+          <p class="s-p">Edeyat is inspired by Ethiopian hand-weaving. People manage money across many disconnected tools. We weave those needs, services and products into one ecosystem. More than a remittance app.</p>
+        </div>
+        <div class="s-thr" aria-hidden="true"><svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid meet"><g id="thr"></g></svg></div>
+      </div>
+      <div id="vals" class="vals">
+        <div class="val"><div class="lab">Connected</div><p>Every service works with the next. Money moves without starting over.</p></div>
+        <div class="val"><div class="lab">Protective</div><p>The customer sits at the centre, and every corner is guarded.</p></div>
+        <div class="val"><div class="lab">Communal</div><p>Built on how people already save, give and support each other.</p></div>
+        <div class="val"><div class="lab">Clear</div><p>Plain words about what will happen, before it happens.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="threads" class="thr">
+  <div id="tStage" class="t-stage">
+    <div class="wrap t-grid">
+      <div>
+        <div class="t-head"><div class="lab">The six threads</div><h2 class="disp h2">One platform.<br>Six verticals.</h2></div>
+        <ol class="t-list">
+          <sc-for list="{{verticals}}" as="v" hint-placeholder-count="6">
+            <li><button class="vi {{v.cls}}" data-i="{{v.i}}" onClick="{{v.pick}}"><span class="lab">{{v.n}}</span><span>{{v.name}}</span></button></li>
+          </sc-for>
+        </ol>
+      </div>
+      <div>
+        <div class="t-right">
+          <sc-for list="{{verticals}}" as="v" hint-placeholder-count="6">
+            <article class="vp {{v.cls}}" data-i="{{v.i}}">
+              <div class="vp-pat" aria-hidden="true" style="background-size:{{v.size}}px auto;background-position:{{v.px}}px {{v.py}}px"></div>
+              <div class="vp-body">
+                <div class="lab">{{v.n}} / 06</div>
+                <h3>{{v.name}}</h3>
+                <ul><sc-for list="{{v.items}}" as="it" hint-placeholder-count="3"><li><i></i><span>{{it}}</span></li></sc-for></ul>
+                <a class="more lab" href="#contact">Learn more</a>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+        <div class="t-meta lab"><span>Availability depends on market and licence</span><span><span id="tNum">01</span> / 06</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="circle" class="sec">
+  <div class="wrap split">
+    <div>
+      <h2 class="disp h2 rv" style="font-size:clamp(30px,4vw,58px)">Your savings circle.</h2>
+      <p class="lead rv">Rotating savings groups and community pooled savings, built on how people already save, give and support each other.</p>
+      <div class="rv"><a class="btn btn-m" href="#contact">Start a circle</a></div>
+    </div>
+    <div class="orbit mk">
+      <svg class="tk" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(40,239,183,.4)" stroke-width="8" stroke-dasharray="1.4 10.6"></circle><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 6"></circle></svg>
+      <div style="position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:#07121c;display:flex;align-items:center;justify-content:center"><img src="./assets/c1a4e9db15bf15546bfdd6bf154488e8.svg" alt="" style="width:56%;height:56%"></div>
+      <div id="ringM" class="rm">
+        <sc-for list="{{members}}" as="m" hint-placeholder-count="6">
+          <div class="mem" style="left:{{m.x}}%;top:{{m.y}}%"><div class="mem-in" style="background:{{m.bg}}"></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="protect" class="sec">
+  <div class="wrap split">
+    <div class="alert mk">
+      <div class="row1"><img src="./assets/c1a4e9db15bf15546bfdd6bf154488e8.svg" alt=""><span class="lab" style="font-size:10.5px">Upcoming charge</span></div>
+      <div class="big">Monthly subscription<br>renews in 24 hours</div>
+      <div class="btns"><span class="btn btn-m" style="height:44px">Approve</span><span class="btn btn-o" style="height:44px">Block</span></div>
+    </div>
+    <div>
+      <h2 class="disp h2 rv" style="font-size:clamp(30px,4vw,58px)">We ask before<br>the charge.</h2>
+      <p class="lead rv">An alert 24 hours before a recurring charge, so you can approve or block it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="serve" class="sec">
+  <div class="wrap">
+    <div class="lab mt rv">Who it is for</div>
+    <h2 class="disp h2 rv" style="margin-top:16px">Who the fabric<br>is woven for</h2>
+    <div class="rows rv">
+      <a class="row" href="#contact"><span class="lab">01</span><span class="nm">Diaspora</span><p>Supporting family and investing back home.</p><span class="ar">→</span></a>
+      <a class="row" href="#contact"><span class="lab">02</span><span class="nm">African consumers</span><p>Spending, saving and reaching global markets.</p><span class="ar">→</span></a>
+      <a class="row" href="#contact"><span class="lab">03</span><span class="nm">Global markets</span><p>International access to assets, currencies and cards.</p><span class="ar">→</span></a>
+      <a class="row" href="#contact"><span class="lab">04</span><span class="nm">Merchants</span><p>Getting paid, invoicing and managing business money.</p><span class="ar">→</span></a>
+      <a class="row" href="#contact"><span class="lab">05</span><span class="nm">Communities</span><p>Saving together and raising funds for shared goals.</p><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec close">
+  <div class="wrap">
+    <h2 class="disp rv">Woven like <em style="font-style:normal;color:var(--mint)">cloth!</em></h2>
+    <p class="rv">Start your journey with Edeyat today.</p>
+    <div class="rv" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-m" href="#top">Get started</a><a class="btn btn-o" href="#threads">Learn more</a></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div><img src="./assets/4d9e0f95cca6f92e59ce1286e3ef0142.svg" alt="Edeyat">edeyat.com</div>
+      <div><div class="lab">Menu</div><a href="#story">Story</a><a href="#threads">Threads</a><a href="#circle">Circle</a><a href="#serve">Who we serve</a></div>
+      <div><div class="lab">Threads</div><span>Banking &amp; Wallets</span><br><span>Payments &amp; Business</span><br><span>Invest</span><br><span>Circle</span><br><span>Campaigns</span><br><span>Cards</span></div>
+    </div>
+    <div class="fine"><span>© 2026 Edeyat. All rights reserved.</span><span>Crafted by Gezat Studio</span></div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.cur = 0; this.tgt = 0; this.anim = false; this.pending = false;
+    this.rm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.queue = () => { if (this.pending) return; this.pending = true; requestAnimationFrame(() => { this.pending = false; this.frame(); }); };
+    this.onScroll = () => { if (!this.anim) { this.cur = this.tgt = this.pos(); } this.queue(); };
+    this.onResize = () => { this._sc = null; this.queue(); };
+    this.onWheel = (e) => {
+      if (e.ctrlKey || this.rm()) return;
+      const root = document.getElementById('edeyat-root');
+      if (!root || !root.contains(e.target)) return;
+      e.preventDefault();
+      if (!this.anim) { this.cur = this.tgt = this.pos(); }
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : (e.deltaMode === 2 ? e.deltaY * this.vh() : e.deltaY);
+      this.tgt = Math.max(0, Math.min(this.max(), this.tgt + d));
+      this.run();
+    };
+    this.onClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id && document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      this.goY(el.getBoundingClientRect().top + this.pos() - (id === 'top' ? 0 : 20));
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    document.addEventListener('scroll', this.onScroll, true);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    const root = document.getElementById('edeyat-root');
+    if (root) root.addEventListener('click', this.onClick);
+    this.frame();
+    setTimeout(() => this.frame(), 400);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    document.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('wheel', this.onWheel);
+    const root = document.getElementById('edeyat-root');
+    if (root) root.removeEventListener('click', this.onClick);
+    if (this.raf2) cancelAnimationFrame(this.raf2);
+  }
+  isDoc(s) { return s === document.scrollingElement || s === document.documentElement || s === document.body; }
+  sc() {
+    if (this._sc && this._sc.isConnected) return this._sc;
+    let n = document.getElementById('edeyat-root');
+    while (n && n !== document.body && n !== document.documentElement) {
+      const o = getComputedStyle(n).overflowY;
+      if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) { this._sc = n; return n; }
+      n = n.parentElement;
+    }
+    this._sc = document.scrollingElement || document.documentElement;
+    return this._sc;
+  }
+  pos() { const s = this.sc(); return this.isDoc(s) ? (window.scrollY || 0) : s.scrollTop; }
+  setPos(y) { const s = this.sc(); if (this.isDoc(s)) window.scrollTo(0, y); else s.scrollTop = y; }
+  max() { const s = this.sc(); return this.isDoc(s) ? Math.max(0, document.documentElement.scrollHeight - window.innerHeight) : Math.max(0, s.scrollHeight - s.clientHeight); }
+  vh() { const s = this.sc(); return Math.min(1100, this.isDoc(s) ? window.innerHeight : s.clientHeight); }
+  run() {
+    if (this.anim) return;
+    this.anim = true;
+    const step = () => {
+      const d = this.tgt - this.cur;
+      if (Math.abs(d) < 0.4) { this.cur = this.tgt; this.setPos(this.cur); this.anim = false; this.frame(); return; }
+      this.cur += d * 0.1;
+      this.setPos(this.cur);
+      this.frame();
+      this.raf2 = requestAnimationFrame(step);
+    };
+    this.raf2 = requestAnimationFrame(step);
+  }
+  goY(y) {
+    y = Math.max(0, Math.min(this.max(), y));
+    if (this.rm()) { this.setPos(y); this.cur = this.tgt = y; this.frame(); return; }
+    if (!this.anim) this.cur = this.pos();
+    this.tgt = y;
+    this.run();
+  }
+  initThreads() {
+    const g = document.getElementById('thr');
+    if (!g || g.childNodes.length) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    this.N = 22; this.paths = [];
+    for (let i = 0; i < this.N; i++) {
+      const p = document.createElementNS(NS, 'path');
+      const hot = i % 5 === 2;
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', hot ? '#28EFB7' : 'rgba(40,239,183,.5)');
+      p.setAttribute('stroke-width', hot ? '1.6' : '1');
+      p.setAttribute('stroke-linecap', 'round');
+      g.appendChild(p); this.paths.push(p);
+    }
+  }
+  drawThreads(q) {
+    if (!this.paths) return;
+    const N = this.N, H = 700, S = 40;
+    const sm = (x) => x * x * (3 - 2 * x);
+    for (let i = 0; i < N; i++) {
+      const x0 = 40 + i * (520 / (N - 1));
+      const x1 = 300 + (i - (N - 1) / 2) * 2.6;
+      let d = '';
+      for (let s = 0; s <= S; s++) {
+        const y = s * H / S;
+        const w = sm(Math.max(0, Math.min(1, q * 1.7 - (y / H) * 0.7)));
+        const x = x0 + (x1 - x0) * w + Math.sin(y * 0.018 + i * 0.85 + q * 5) * (1 - w) * 14;
+        d += (s ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(0);
+      }
+      this.paths[i].setAttribute('d', d);
+    }
+  }
+  goVertical(i) {
+    const hs = document.getElementById('threads'), st = document.getElementById('tStage');
+    if (!hs || !st) return;
+    const dist = hs.offsetHeight - st.offsetHeight;
+    this.goY(hs.getBoundingClientRect().top + this.pos() + ((i + 0.5) / 6) * dist);
+  }
+  frame() {
+    const g = (id) => document.getElementById(id);
+    const root = g('edeyat-root'), top = g('top'), stage = g('stage');
+    if (!root || !top || !stage) return;
+    const vh = this.vh();
+    if (!(vh > 0)) return;
+    this.initThreads();
+    if (!this.sp) {
+      this.sp = true;
+      const tr2 = document.getElementById('tStage');
+      if (tr2) tr2.addEventListener('pointermove', (ev) => {
+        if (this.spRaf) return;
+        this.spRaf = requestAnimationFrame(() => {
+          this.spRaf = 0;
+          const pn = tr2.querySelector('.vp.is-on');
+          if (!pn) return;
+          const r = pn.getBoundingClientRect();
+          pn.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+          pn.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        });
+      }, { passive: true });
+    }
+    const rm = this.rm();
+    const live = !rm && this.max() > 50;
+    const mobile = root.clientWidth < 900;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const tr = top.getBoundingClientRect();
+    const hd = g('hdr'); if (hd) hd.classList.toggle('on', tr.top < -40);
+    const pb = g('pbar'); if (pb) { const mx = this.max(); pb.style.transform = 'scaleX(' + (mx > 0 ? clamp(this.pos() / mx, 0, 1) : 0).toFixed(4) + ')'; }
+
+    // hero: the card turns
+    const h = top.offsetHeight - stage.offsetHeight;
+    const p = h > 0 ? clamp(-tr.top / h, 0, 1) : 0;
+    const e = p * p * (3 - 2 * p);
+    const bc = g('bc');
+    if (bc) {
+      const k = clamp(p * 1.25, 0, 1), ek = k * k * (3 - 2 * k);
+      bc.style.setProperty('--rx', (56 - 40 * ek).toFixed(2) + 'deg');
+      bc.style.setProperty('--rz', (-12 * (1 - ek)).toFixed(2) + 'deg');
+      bc.style.setProperty('--ry', (360 * e).toFixed(2) + 'deg');
+      bc.style.setProperty('--sc', (1 + 0.1 * ek).toFixed(3));
+    }
+    stage.style.setProperty('--pp', p.toFixed(3));
+
+    // story: words fill in while threads weave into one cord
+    const st = g('story'), ss = g('storyStage');
+    if (st && ss) {
+      const r = st.getBoundingClientRect();
+      const hh = st.offsetHeight - ss.offsetHeight;
+      const q = mobile ? 0.7 : (hh > 0 ? clamp(-r.top / hh, 0, 1) : 0);
+      this.drawThreads(rm ? 0.7 : q);
+      const sw = g('storyWords');
+      if (sw && live && !mobile) {
+        const ws = sw.children, n = ws.length, pw = clamp(q * 1.35, 0, 1);
+        for (let i = 0; i < n; i++) ws[i].style.opacity = (0.4 + 0.6 * clamp(pw * (n + 3) - i, 0, 1)).toFixed(3);
+      }
+      const vs = g('vals');
+      if (vs && live && !mobile) vs.style.opacity = (0.25 + 0.75 * clamp((q - 0.62) / 0.22, 0, 1)).toFixed(3);
+    }
+
+    // threads: pinned scene
+    const hs = g('threads'), ts = g('tStage');
+    if (hs && ts) {
+      if (!mobile) {
+        const dist = Math.round(vh * 0.55 * 5);
+        const H = ts.offsetHeight + dist;
+        if (Math.abs(hs.offsetHeight - H) > 2) hs.style.height = H + 'px';
+        const r = hs.getBoundingClientRect();
+        const pp = dist > 0 ? clamp(-r.top / dist, 0, 0.9999) : 0;
+        const idx = Math.floor(pp * 6);
+        if (idx !== this.idx) {
+          this.idx = idx;
+          hs.querySelectorAll('[data-i]').forEach((el) => { el.classList.toggle('is-on', +el.getAttribute('data-i') === idx); });
+          const nn = g('tNum'); if (nn) nn.textContent = '0' + (idx + 1);
+        }
+      } else { hs.style.height = ''; }
+    }
+
+    // circle orbit
+    const ci = g('circle');
+    if (ci && !rm) {
+      const r = ci.getBoundingClientRect();
+      const q = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      const rot = q * 200;
+      const rr = g('ringM'); if (rr) rr.style.transform = 'rotate(' + rot.toFixed(1) + 'deg)';
+      ci.querySelectorAll('.mem-in').forEach((m) => { m.style.transform = 'rotate(' + (-rot).toFixed(1) + 'deg)'; });
+    }
+
+    // mask reveals, scroll reveals, active nav
+    if (live) {
+      root.querySelectorAll('.mk').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const t = clamp((vh * 0.95 - r.top) / (vh * 0.4), 0, 1);
+        el.style.setProperty('--c', ((1 - t) * 14).toFixed(2) + '%');
+      });
+      root.querySelectorAll('.rv').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const t = clamp((vh * 0.97 - r.top) / (vh * 0.18), 0, 1);
+        el.style.opacity = (0.3 + 0.7 * t).toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - t) * 26).toFixed(1) + 'px,0)';
+      });
+    }
+    const order = [['story', 'story'], ['threads', 'threads'], ['circle', 'circle'], ['protect', 'circle'], ['serve', 'serve']];
+    let cur = '';
+    order.forEach((o) => { const el = g(o[0]); if (el && el.getBoundingClientRect().top < vh * 0.45) cur = o[1]; });
+    root.querySelectorAll('.nav a[data-t]').forEach((a) => a.classList.toggle('cur', a.getAttribute('data-t') === cur));
+  }
+  renderVals() {
+    const V = [
+      { name: 'Banking & Wallets', items: ['Digital accounts and multi-currency wallets', 'Virtual and physical cards', 'Domestic and international transfers', 'Cross-border remittances', 'Stablecoin services'] },
+      { name: 'Payments & Business', items: ['Payment links', 'Merchant collections', 'Invoicing', 'Business accounts'] },
+      { name: 'Invest', items: ['Fractional international stocks', 'ETFs', 'Portfolio tracking'] },
+      { name: 'Circle', items: ['Rotating savings groups', 'Community-based pooled savings'] },
+      { name: 'Campaigns', items: ['Fundraising for personal causes', 'Fundraising for community causes'] },
+      { name: 'Cards', items: ['Global virtual and physical cards', 'Direct card funding', 'Multi-currency spending'] }
+    ];
+    const verticals = V.map((v, i) => ({
+      i: i, n: '0' + (i + 1), name: v.name, items: v.items, cls: i === 0 ? 'is-on' : '',
+      size: 150 + i * 26, px: -i * 53, py: -i * 37,
+      pick: () => this.goVertical(i)
+    }));
+    const words = 'Single threads gain strength by being worked together.'.split(' ').map((w, i) => ({ t: w + ' ', cls: i >= 6 ? 'it' : '' }));
+    const L = [0, 1, 2, 3, 4, 5];
+    const members = L.map((l, i) => {
+      const a = (i * 60 - 90) * Math.PI / 180;
+      const hot = i === 2;
+      const bg = hot ? '#28EFB7' : ['#0B3B3A', '#12534C', '#0A2F3F', '#17605A', '#0D4147', '#0F4A45'][i] + ' url(./assets/2677ee75a1de72e469e97246c8128d80.svg) ' + (-i * 17) + 'px ' + (-i * 11) + 'px/38px auto';
+      return { l: '', x: (50 + 34 * Math.cos(a)).toFixed(2), y: (50 + 34 * Math.sin(a)).toFixed(2), bg: bg };
+    });
+    const toggleMenu = () => {
+      this.menuOpen = !this.menuOpen;
+      const h = document.getElementById('hdr'), b = document.getElementById('mbtn');
+      if (h) h.classList.toggle('open', this.menuOpen);
+      if (b) b.setAttribute('aria-expanded', this.menuOpen ? 'true' : 'false');
+    };
+    return { verticals: verticals, words: words, members: members, toggleMenu: toggleMenu };
+  }
+}
+</script>
+</body>
+</html>
